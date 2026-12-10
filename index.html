@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quei de la Stadera - Sit Uficial</title>
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
@@ -175,6 +175,23 @@
         /* La bandiera della lingua NON attiva è leggermente opaca */
         .selettore-lingua svg.mini-bandiera.inattiva {
             opacity: 0.35;
+        }
+
+        /* Adattamento pulsanti barra in alto per schermi stretti */
+        @media (max-width: 400px) {
+            .selettore-tema,
+            .selettore-lingua {
+                top: 14px;
+                padding: 6px 10px;
+                font-size: 0.72rem;
+                gap: 5px;
+            }
+            .selettore-tema { right: 12px; }
+            .selettore-lingua { left: 12px; }
+            .selettore-lingua svg.mini-bandiera {
+                width: 18px;
+                height: 12px;
+            }
         }
 
 
@@ -507,7 +524,11 @@
             border: none;
             position: relative;
             isolation: isolate;
+            overflow: visible;
             animation: ruotaBordoOspite 3s linear infinite;
+        }
+        .scheda-canzone-ospite .contenuto-canzone {
+            border-radius: 0 0 11px 11px;
         }
         body.modalita-chiara .scheda-canzone-ospite {
             background: #f0ede6;
@@ -527,6 +548,9 @@
             );
             filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7));
             z-index: -1;
+        }
+        body.modalita-chiara .scheda-canzone-ospite::before {
+            filter: drop-shadow(0 0 4px rgba(158, 138, 69, 0.45)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.25));
         }
         /* Riempimento interno che crea lo spessore del bordo */
         .scheda-canzone-ospite::after {
@@ -819,7 +843,7 @@
             </div>
 
             <p class="testo-biografia" id="testo-bio">
-                Siamo i <strong>Quei de la Stadera</strong> e, nel nostro piccolo, proviamo a tenere vive canzoni, parole, storie: insomma, l'anima di una Milano che cambia, ma non sparisce mai davvero. Lo facciamo portando sul palco arrangiamenti originali e l'energia di chi crede che certe emozioni abbiano ancora tanto da dire. Perché Milano non è soltanto una città: è un mondo interiore da raccontare, cantare, vivere. Insieme a voi.
+                Noi siamo <strong>QUEI DE LA STADERA</strong> e, nel nostro piccolo, proviamo a tenere vive canzoni, parole, storie: insomma, l'anima di una Milano che cambia, ma non sparisce mai davvero. Lo facciamo portando sul palco arrangiamenti originali e l'energia di chi crede che certe emozioni abbiano ancora tanto da dire. Perché Milano non è soltanto una città: è un mondo interiore da raccontare, cantare, vivere. Insieme a voi.
             </p>
 
             <button class="pulsante-nav pulsante-nav-secondario" id="btn-torna-home-bio" onclick="cambiaVista('vista-home')">← Torna alla Home</button>
@@ -844,7 +868,7 @@
             </div>
             <p class="dettagli-live" id="testo-dettagli-live">16 Giugno Mr. Fantasy</p>
 
-            <div class="setlist-container">
+            <div class="contenitore-scaletta">
 
                 <!-- CANZONE 1 — LA RITA DE L'ORTIGA -->
                 <div class="scheda-canzone">
@@ -862,7 +886,7 @@
                                 <div class="riga-italiana">con le sue pecore c'era la Rita a farle pascolare.</div>
 
                                 <div class="riga-milanese">On bèll dì ghe va adree on gattin</div>
-                                <div class="riga-italiana">Un bel giorno le dietro un gattino</div>
+                                <div class="riga-italiana">Un bel giorno le va dietro un gattino</div>
 
                                 <div class="riga-milanese">senza mama e senza papà</div>
                                 <div class="riga-italiana">senza mamma e senza papà</div>
@@ -888,23 +912,35 @@
                                 <div class="riga-milanese">el di adree el saveven tucc finna giò a Lambraa.</div>
                                 <div class="riga-italiana">il giorno dopo lo sapevano tutti fin giù a Lambrate.</div>
 
-                                <div class="riga-milanese">Quand la Rita con 'vert la camisa</div>
+                                <div class="riga-milanese">Quand la Rita con 'vèrt la camisa</div>
                                 <div class="riga-italiana">Quando la Rita con la camicia aperta</div>
 
-                                <div class="riga-milanese">la ghe dava al gattin el so latt</div>
+                                <div class="riga-milanese">la ghe dava al gattin el sò latt</div>
                                 <div class="riga-italiana">dava al gattino il suo latte</div>
 
-                                <div class="riga-milanese">tucc i omen li in gir de l'Ortiga eren la la la la la la la</div>
-                                <div class="riga-italiana">tutti gli uomini lì in giro per l'Ortica erano lalalalalalala</div>
+                                <div class="riga-milanese">tucc i òmen lì in gir de l'Ortiga</div>
+                                <div class="riga-italiana">tutti gli uomini lì in giro per l'Ortica</div>
+
+                                <div class="riga-milanese">eren là la la la la la la</div>
+                                <div class="riga-italiana">erano lalalalalalala</div>
+
+                                <div class="riga-milanese">eren là la la la la là.</div>
+                                <div class="riga-italiana">erano lalalalalalala</div>
 
                                 <div class="riga-milanese">E siccome che lee la credeva</div>
                                 <div class="riga-italiana">E siccome lei credeva</div>
 
-                                <div class="riga-milanese">ch'eren li per vede doma el gatt</div>
+                                <div class="riga-milanese">ch'eren lì per vedè domà el gatt</div>
                                 <div class="riga-italiana">che erano lì per vedere solo il gatto</div>
 
-                                <div class="riga-milanese">ie vardava e la ghe sorrideva e la cantava la la la la la</div>
-                                <div class="riga-italiana">li guardava e gli sorrideva e cantava lalalalala</div>
+                                <div class="riga-milanese">ie vardava e la ghe sorrideva</div>
+                                <div class="riga-italiana">li guardava e gli sorrideva</div>
+
+                                <div class="riga-milanese">e la cantava la la la la la</div>
+                                <div class="riga-italiana">e cantava lalalalala</div>
+
+                                <div class="riga-milanese">la cantava la la la là.</div>
+                                <div class="riga-italiana">e cantava lalalalala</div>
 
                                 <div class="riga-milanese">El barista, el rappresentant,</div>
                                 <div class="riga-italiana">Il barista, il rappresentante,</div>
@@ -927,8 +963,8 @@
                                 <div class="riga-milanese">El sacrista - Dio me ne scampi -</div>
                                 <div class="riga-italiana">Il sacrista - Dio me ne scampi -</div>
 
-                                <div class="riga-milanese">l'era li cont i cereghètt</div>
-                                <div class="riga-italiana">era lì con i chirichetti</div>
+                                <div class="riga-milanese">l'era lì cont i cereghètt</div>
+                                <div class="riga-italiana">era lì con i chierichetti</div>
 
                                 <div class="riga-milanese">se capiss che anca a 'sti fioeu ghe piaseva i tètt.</div>
                                 <div class="riga-italiana">si capisce che anche a questi figliuoli piacevano le tette.</div>
@@ -941,6 +977,9 @@
 
                                 <div class="riga-milanese">a ghe n'era vun ch'el piangeva, se l'era bèll!</div>
                                 <div class="riga-italiana">ce n'era uno che piangeva, come era bello!</div>
+
+                                <div class="riga-milanese">Quand la Rita con 'vèrt la camisa...</div>
+                                <div class="riga-italiana">Quando la Rita con la camicia aperta...</div>
 
                                 <div class="riga-milanese">A on bèll moment i dònn de l'Ortiga</div>
                                 <div class="riga-italiana">A un certo punto le donne dell'Ortica</div>
@@ -975,8 +1014,11 @@
                                 <div class="riga-milanese">quanto temp l'è passaa giamò</div>
                                 <div class="riga-italiana">quanto tempo è già passato</div>
 
-                                <div class="riga-milanese">gh'è on quai vègg che però sta stòria la cunta anmò.</div>
+                                <div class="riga-milanese">gh'è on quai vègg che però sta stòria la cunta anmò:</div>
                                 <div class="riga-italiana">c'è qualche vecchio che questa storia la ricorda ancora.</div>
+
+                                <div class="riga-milanese">Quand la Rita con 'vèrt la camisa...</div>
+                                <div class="riga-italiana">Quando la Rita con la camicia aperta...</div>
                             </div>
                         </div>
                     </div>
@@ -1022,7 +1064,7 @@
                                 <div class="riga-italiana">Così, precisi come quelli della Mascherpa,</div>
 
                                 <div class="riga-milanese">hinn restaa lì i sò amis, a vedè i carabinier,</div>
-                                <div class="riga-italiana">sono rimasti lì i suoi amici, a vedere i carabinieri,</div>
+                                <div class="riga-italiana">sono rimasti lì i suoi amici nel vedere i carabinieri,</div>
 
                                 <div class="riga-milanese">han detto: «Ma come, porco giuda, mondo cane:</div>
                                 <div class="riga-italiana">han detto: «Ma come, porco giuda, mondo cane:</div>
@@ -1041,6 +1083,12 @@
 
                                 <div class="riga-milanese">però a sentirci el ghe sentiva un accident.</div>
                                 <div class="riga-italiana">però a sentirci non ci sentiva un accidente.</div>
+
+                                <div class="riga-milanese">Faceva il palo della banda dell'Ortiga,</div>
+                                <div class="riga-italiana">Faceva il palo della banda dell'Ortica,</div>
+
+                                <div class="riga-milanese">faceva il palo perché l'era el sò mestee</div>
+                                <div class="riga-italiana">faceva il palo perché era il suo mestiere</div>
 
                                 <div class="riga-milanese">Ci sono stati pugni, spari, grida e botte,</div>
                                 <div class="riga-italiana">Ci sono stati pugni, spari, grida e botte,</div>
@@ -1184,11 +1232,41 @@
                                 <div class="riga-milanese">nui li pigghiasse anche senza di te...</div>
                                 <div class="riga-italiana">noi li prendiamo anche senza di te...</div>
 
-                                <div class="riga-milanese">ma se parlasse ti firmo accà il tuo condono: la libertà!</div>
-                                <div class="riga-italiana">ma se parlassi ti firmo qua il tuo condono: la libertà!</div>
+                                <div class="riga-milanese">ma se parlasse ti firmo accà</div>
+                                <div class="riga-italiana">ma se parlassi ti firmo qua</div>
 
-                                <div class="riga-milanese">Fesso tu sei se resti contento d'essere solo chiuso ccà ddentro..."</div>
-                                <div class="riga-italiana">Fesso tu sei se resti contento d'essere solo chiuso qua dentro..."</div>
+                                <div class="riga-milanese">il tuo condono: la libertà!</div>
+                                <div class="riga-italiana">il tuo condono: la libertà!</div>
+
+                                <div class="riga-milanese">Fesso tu sei se resti contento</div>
+                                <div class="riga-italiana">Fesso tu sei se resti contento</div>
+
+                                <div class="riga-milanese">d'essere solo chiuso ccà ddentro..."</div>
+                                <div class="riga-italiana">d'essere solo chiuso qua dentro..."</div>
+
+                                <div class="riga-milanese">Ma mi, ma mi, ma mi,</div>
+                                <div class="riga-italiana">Ma io, ma io, ma io,</div>
+
+                                <div class="riga-milanese">quaranta dì, quaranta nott,</div>
+                                <div class="riga-italiana">quaranta giorni, quaranta notti,</div>
+
+                                <div class="riga-milanese">A San Vittur a ciapaa i bott,</div>
+                                <div class="riga-italiana">a San Vittore a prendere le botte,</div>
+
+                                <div class="riga-milanese">dormì de can, pien de malann!...</div>
+                                <div class="riga-italiana">dormire da cani, pieno di malanni!...</div>
+
+                                <div class="riga-milanese">Ma mi, ma mi, ma mi,</div>
+                                <div class="riga-italiana">Ma io, ma io, ma io,</div>
+
+                                <div class="riga-milanese">quaranta dì, quaranta nott,</div>
+                                <div class="riga-italiana">quaranta giorni, quaranta notti,</div>
+
+                                <div class="riga-milanese">sbattuu de su, sbattuu de giò:</div>
+                                <div class="riga-italiana">sbattuto su e giù:</div>
+
+                                <div class="riga-milanese">mi sont de quei che parlen no!</div>
+                                <div class="riga-italiana">io sono di quelli che non parlano!</div>
 
                                 <div class="riga-milanese">Sont saraa su in 'sta ratera</div>
                                 <div class="riga-italiana">Sono chiuso dentro questa topaia</div>
@@ -1219,6 +1297,30 @@
 
                                 <div class="riga-milanese">la libertà la var 'na spiada!</div>
                                 <div class="riga-italiana">la libertà vale una spiata!</div>
+
+                                <div class="riga-milanese">Ma mi, ma mi, ma mi,</div>
+                                <div class="riga-italiana">Ma io, ma io, ma io,</div>
+
+                                <div class="riga-milanese">quaranta dì, quaranta nott,</div>
+                                <div class="riga-italiana">quaranta giorni, quaranta notti,</div>
+
+                                <div class="riga-milanese">A San Vittur a ciapaa i bott,</div>
+                                <div class="riga-italiana">a San Vittore a prendere le botte,</div>
+
+                                <div class="riga-milanese">dormì de can, pien de malann!...</div>
+                                <div class="riga-italiana">dormire da cani, pieno di malanni!...</div>
+
+                                <div class="riga-milanese">Ma mi, ma mi, ma mi,</div>
+                                <div class="riga-italiana">Ma io, ma io, ma io,</div>
+
+                                <div class="riga-milanese">quaranta dì, quaranta nott,</div>
+                                <div class="riga-italiana">quaranta giorni, quaranta notti,</div>
+
+                                <div class="riga-milanese">sbattuu de su, sbattuu de giò:</div>
+                                <div class="riga-italiana">sbattuto su e giù:</div>
+
+                                <div class="riga-milanese">mi sont de quei che parlen no!</div>
+                                <div class="riga-italiana">io sono di quelli che non parlano!</div>
 
                                 <div class="riga-milanese">Mi parli no!</div>
                                 <div class="riga-italiana">Io non parlo!</div>
@@ -1304,6 +1406,33 @@
 
                                 <div class="riga-milanese">Rivedi la ringhera di mee vint'ann</div>
                                 <div class="riga-italiana">rivedo la ringhiera dei miei vent'anni.</div>
+
+                                <div class="riga-milanese">O mama mia — Mi sont lontan</div>
+                                <div class="riga-italiana">O mamma mia — io sono lontano</div>
+
+                                <div class="riga-milanese">Ma g'hoo la nostalgia del mee Milan</div>
+                                <div class="riga-italiana">ma ho la nostalgia della mia Milano.</div>
+
+                                <div class="riga-milanese">Mi voeurarïa tornà doman</div>
+                                <div class="riga-italiana">Io vorrei tornare domani,</div>
+
+                                <div class="riga-milanese">T'el giuri, 'l corarïa cont el coer in di man</div>
+                                <div class="riga-italiana">ti giuro, correrei con il cuore in mano.</div>
+
+                                <div class="riga-milanese">Vedè la Madonina</div>
+                                <div class="riga-italiana">Vedere la Madonnina,</div>
+
+                                <div class="riga-milanese">Sentì el mee bell dialett</div>
+                                <div class="riga-italiana">sentire il mio bel dialetto,</div>
+
+                                <div class="riga-milanese">Sveliass ona mattina in del mee lett</div>
+                                <div class="riga-italiana">svegliarmi una mattina nel mio letto.</div>
+
+                                <div class="riga-milanese">O mama mia — Inscì lontan</div>
+                                <div class="riga-italiana">O mamma mia — così lontano</div>
+
+                                <div class="riga-milanese">T'el giuri, piangiarïa pur de vess a Milan</div>
+                                <div class="riga-italiana">ti giuro, piangerei pur di essere a Milano.</div>
                             </div>
                         </div>
                     </div>
@@ -1328,7 +1457,7 @@
                                 <div class="riga-italiana">l'avranno cantata almeno un milione di volte.</div>
 
                                 <div class="riga-milanese">Mi speri che se offenderà nissun</div>
-                                <div class="riga-italiana">lo spero che non si offenderà nessuno</div>
+                                <div class="riga-italiana">Io spero che non si offenderà nessuno</div>
 
                                 <div class="riga-milanese">Se parlom un cicin anca de num</div>
                                 <div class="riga-italiana">se parliamo un pochino anche di noi.</div>
@@ -1365,6 +1494,21 @@
 
                                 <div class="riga-milanese">De metes a cantà "Malano mia"</div>
                                 <div class="riga-italiana">di mettersi a cantare "Malano mia".</div>
+
+                                <div class="riga-milanese">O mia bela Madunina che te brillet de lontan</div>
+                                <div class="riga-italiana">O mia bella Madonnina, che brilli da lontano</div>
+
+                                <div class="riga-milanese">Tuta d'ora e piscinina, ti te dominet Milan</div>
+                                <div class="riga-italiana">tutta d'oro e piccolina, tu domini Milano</div>
+
+                                <div class="riga-milanese">Sota a ti se viv la vita, se sta mai coi man in man</div>
+                                <div class="riga-italiana">sotto di te si vive la vita, non si sta mai con le mani in mano.</div>
+
+                                <div class="riga-milanese">Canten tucc "lontan de Napoli se moeur"</div>
+                                <div class="riga-italiana">Cantano tutti "Lontano da Napoli si muore",</div>
+
+                                <div class="riga-milanese">Ma poeu vegnen chi a Milan</div>
+                                <div class="riga-italiana">ma poi vengono qui a Milano.</div>
 
                                 <div class="riga-milanese">Sì vegnì senza pagura, num ve slongaremm la man</div>
                                 <div class="riga-italiana">Sì, venite senza paura, noi vi allungheremo la mano</div>
@@ -1478,8 +1622,7 @@
                 btnChiSiamo: "Chi Semm",
                 btnLive: "Live 16 Giügn Mr. Fantasy",
                 titoloChiSiamo: "Chi Semm",
-                fotoBand: "Foto de la Banda",
-                bio: `Nun sèmm i <strong>Quei de la Stadera</strong> e, in del noster piccol, provèmm a tegnì viv canzon, parol, stori: insòmma, l'anima de una Milan che la cambia, ma che la spariss mai verament. El fèmm in sul palco, cont di arrangiament originai e l'energia de chi el cred che certi emozion g'han anmò tant de dì. Perché Milan l'è minga domaà una città: l'è un mond interior de contaa sù, cantaa, viv. Insèma a vialter.`,
+                bio: `Nun sèmm <strong>QUEI DE LA STADERA</strong> e, in del noster piccol, provèmm a tegnì viv canzon, parol, stori: insòmma, l'anima de una Milan che la cambia, ma che la spariss mai verament. El fèmm in sul palco, cont di arrangiament originai e l'energia de chi el cred che certi emozion g'han anmò tant de dì. Perché Milan l'è minga domaà una città: l'è un mond interior de contaa sù, cantaa, viv. Insèma a vialter.`,
                 tornaCasa: "← Torna a Cà",
                 titoloScaletta: "Scaléta Live",
                 dettagliLive: "16 Giügn Mr. Fantasy",
@@ -1492,8 +1635,7 @@
                 btnChiSiamo: "Chi Siamo",
                 btnLive: "Live 16 Giugno Mr. Fantasy",
                 titoloChiSiamo: "Chi Siamo",
-                fotoBand: "Foto Band",
-                bio: `Siamo i <strong>Quei de la Stadera</strong> e, nel nostro piccolo, proviamo a tenere vive canzoni, parole, storie: insomma, l'anima di una Milano che cambia, ma non sparisce mai davvero. Lo facciamo portando sul palco arrangiamenti originali e l'energia di chi crede che certe emozioni abbiano ancora tanto da dire. Perché Milano non è soltanto una città: è un mondo interiore da raccontare, cantare, vivere. Insieme a voi.`,
+                bio: `Noi siamo <strong>QUEI DE LA STADERA</strong> e, nel nostro piccolo, proviamo a tenere vive canzoni, parole, storie: insomma, l'anima di una Milano che cambia, ma non sparisce mai davvero. Lo facciamo portando sul palco arrangiamenti originali e l'energia di chi crede che certe emozioni abbiano ancora tanto da dire. Perché Milano non è soltanto una città: è un mondo interiore da raccontare, cantare, vivere. Insieme a voi.`,
                 tornaCasa: "← Torna alla Home",
                 titoloScaletta: "Scaletta Live",
                 dettagliLive: "16 Giugno Mr. Fantasy",
@@ -1508,9 +1650,10 @@
         }
 
         function cambiaLingua(lingua) {
-            linguaCorrente = lingua;
+            const linguaValida = testi[lingua] ? lingua : 'milanese';
+            linguaCorrente = linguaValida;
 
-            const t = testi[lingua];
+            const t = testi[linguaValida];
 
             // Aggiorna etichetta del pulsante
             const etichetta = document.getElementById('etichetta-lingua');
@@ -1518,13 +1661,13 @@
 
             // Bandiera attiva piena, inattiva opaca
             const bandieraMil = document.getElementById('bandiera-mil');
-            const bandierapIta = document.getElementById('bandiera-ita');
-            if (bandieraMil && bandierapIta) {
-                if (lingua === 'milanese') {
+            const bandieraIta = document.getElementById('bandiera-ita');
+            if (bandieraMil && bandieraIta) {
+                if (linguaValida === 'milanese') {
                     bandieraMil.classList.remove('inattiva');
-                    bandierapIta.classList.add('inattiva');
+                    bandieraIta.classList.add('inattiva');
                 } else {
-                    bandierapIta.classList.remove('inattiva');
+                    bandieraIta.classList.remove('inattiva');
                     bandieraMil.classList.add('inattiva');
                 }
             }
@@ -1549,10 +1692,6 @@
             // Titolo Chi Siamo
             const titoloChiSiamo = document.getElementById('titolo-chi-siamo');
             if (titoloChiSiamo) titoloChiSiamo.textContent = t.titoloChiSiamo;
-
-            // Testo foto band
-            const testFoto = document.getElementById('testo-foto-band');
-            if (testFoto) testFoto.textContent = t.fotoBand;
 
             // Biografia
             const bio = document.getElementById('testo-bio');
@@ -1580,7 +1719,7 @@
 
             // Salva preferenza
             try {
-                localStorage.setItem('lingua', lingua);
+                localStorage.setItem('lingua', linguaValida);
             } catch(e) {}
         }
 
@@ -1617,19 +1756,40 @@
         /* ============================================
            FISARMONICA CANZONI
            ============================================ */
+        let gestoreChiusuraAttivo = null;
+        let timerScrollAttivo = null;
+
         function mostraNascondiCanzone(elementoPulsante) {
             const scheda = elementoPulsante.parentElement;
             const contenuto = scheda.querySelector('.contenuto-canzone');
             const sezioneEspansa = scheda.classList.contains('espansa');
 
+            // Annulla eventuale ascoltatore/timer pendente da un clic precedente
+            if (gestoreChiusuraAttivo) {
+                gestoreChiusuraAttivo.el.removeEventListener('transitionend', gestoreChiusuraAttivo.fn);
+                gestoreChiusuraAttivo = null;
+            }
+            if (timerScrollAttivo) {
+                clearTimeout(timerScrollAttivo);
+                timerScrollAttivo = null;
+            }
+
             // Trova la scheda già aperta (se esiste) prima di chiuderla
             const schedaAperta = document.querySelector('.scheda-canzone.espansa');
             const contenutoAperto = schedaAperta ? schedaAperta.querySelector('.contenuto-canzone') : null;
 
-            // Chiudi tutte
+            // Chiudi tutte le schede animando in modo fluido anche se maxHeight era 'none'
             document.querySelectorAll('.scheda-canzone').forEach(s => {
-                s.classList.remove('espansa');
                 const cont = s.querySelector('.contenuto-canzone');
+                if (cont && cont._onOpenEnd) {
+                    cont.removeEventListener('transitionend', cont._onOpenEnd);
+                    cont._onOpenEnd = null;
+                }
+                if (cont && s.classList.contains('espansa') && cont.style.maxHeight === 'none') {
+                    cont.style.maxHeight = cont.scrollHeight + "px";
+                    void cont.offsetHeight;
+                }
+                s.classList.remove('espansa');
                 if (cont) cont.style.maxHeight = null;
             });
 
@@ -1637,12 +1797,30 @@
                 scheda.classList.add('espansa');
                 contenuto.style.maxHeight = contenuto.scrollHeight + "px";
 
+                // A fine apertura sblocca max-height così eventuali rotazioni/zoom non tagliano il testo
+                const onOpenEnd = (e) => {
+                    if (e.target !== contenuto || e.propertyName !== 'max-height') return;
+                    contenuto.removeEventListener('transitionend', onOpenEnd);
+                    contenuto._onOpenEnd = null;
+                    if (scheda.classList.contains('espansa')) {
+                        contenuto.style.maxHeight = 'none';
+                    }
+                };
+                contenuto._onOpenEnd = onOpenEnd;
+                contenuto.addEventListener('transitionend', onOpenEnd);
+
                 if (contenutoAperto) {
                     // Aspetta esattamente la fine dell'animazione di chiusura, poi scorri
-                    const onTransitionEnd = () => {
+                    const onTransitionEnd = (e) => {
+                        if (e.target !== contenutoAperto || e.propertyName !== 'max-height') return;
                         contenutoAperto.removeEventListener('transitionend', onTransitionEnd);
-                        setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 30);
+                        gestoreChiusuraAttivo = null;
+                        timerScrollAttivo = setTimeout(() => {
+                            timerScrollAttivo = null;
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }, 30);
                     };
+                    gestoreChiusuraAttivo = { el: contenutoAperto, fn: onTransitionEnd };
                     contenutoAperto.addEventListener('transitionend', onTransitionEnd);
                 } else {
                     // Nessuna scheda era aperta: scorri subito
